@@ -3,6 +3,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package com.kampus.courierservice;
+import java.io.Serializable;
 
 /**
  *
@@ -10,9 +11,11 @@ package com.kampus.courierservice;
  */
 
 // Entitas Mandiri - Aggregation
-public class Pelanggan {
+// Wajib implements Serializable agar bisa tersimpan ke memory
+public class Pelanggan implements Serializable{
     private String idPelanggan;
     private String namaPelanggan;
+    private static final long serialVersionUID = 1L;
     
     public Pelanggan(String idPelanggan, String namaPelanggan){
         this.idPelanggan = idPelanggan;

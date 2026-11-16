@@ -3,26 +3,27 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package com.kampus.courierservice;
+import java.io.Serializable;
 
 /**
  *
  * @author NABIL MUHAMMAD S
  */
 // Superclass
-public abstract class Paket {
-
+public abstract class Paket implements Serializable {
+    private static final long serialVersionUID = 1L;
     // Encapsulation
     private String idPelanggan;
     private String tujuan;
     private double berat;
     private String resi;
     private String namaKurir;
-    private String namaEkspedisi;
+    private String namaPaket;
 
     public static int paketTerdaftar = 0;
 
 //    Constructor
-    public Paket(String idPelanggan, String tujuan, double berat, String resi, String namaKurir, String namaEkspedisi) throws Exception {
+    public Paket(String idPelanggan, String tujuan, double berat, String resi, String namaKurir, String namaPaket) throws Exception {
 
         if (berat <= 0 || resi == null || resi.trim().isEmpty()) {
             throw new Exception("[ERROR] Terdapat kesalahan input pada berat atau resi");
@@ -33,7 +34,7 @@ public abstract class Paket {
         setBerat(berat);
         setResi(resi);
         setNamaKurir(namaKurir);
-        setNamaEkspedisi(namaEkspedisi);
+        setNamaEkspedisi(namaPaket);
         paketTerdaftar++;
     }
 
@@ -66,8 +67,8 @@ public abstract class Paket {
         this.namaKurir = namaKurir;
     }
 
-    public void setNamaEkspedisi(String namaEkspedisi) {
-        this.namaEkspedisi = namaEkspedisi;
+    public void setNamaEkspedisi(String namaPaket) {
+        this.namaPaket = namaPaket;
     }
 
 //    Getter
@@ -92,7 +93,7 @@ public abstract class Paket {
     }
 
     public String getNamaEkspedisi() {
-        return this.namaEkspedisi;
+        return this.namaPaket;
     }
 
 //    Akan dioverride

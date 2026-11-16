@@ -4,13 +4,16 @@
  */
 package com.kampus.courierservice;
 
+import java.io.FileWriter;
+import java.io.IOException;
+
 /**
  *
  * @author NABIL MUHAMMAD S
  */
 
 // Asosiasi
-public class TransaksiPengiriman {
+public class TransaksiPengiriman{
 
     public static void prosesKirim(Pelanggan pelanggan, Paket paket) {
         System.out.println("\n ===== INFORMASI PENGIRIMAN =====");
@@ -23,5 +26,14 @@ public class TransaksiPengiriman {
         }
         
         System.out.println("======================================");
+        
+        try(FileWriter writeLog = new FileWriter("log_kirim.txt", true)){
+            String log = "Penerima: " + pelanggan.getNamaPelanggan() + " | Item: " + paket.getKodeResi()+ "\n";
+            writeLog.write(log);
+            
+        }
+        catch(IOException e){
+            System.out.println("[ERROR] Gagal Menulis log kirim ke file. " + e.getMessage());
+        }
     }
 }

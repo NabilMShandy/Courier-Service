@@ -14,11 +14,11 @@ public class PaketReguler extends Paket implements DapatDibatalkan, DapatDilacak
     private int estimasiHari;
     protected final static double tarifReguler = 5000;
 
-    public PaketReguler(String idPelanggan, String tujuan, double berat, String resi, String namaKurir, String namaEkspedisi, int estimasiHari) throws Exception {
+    public PaketReguler(String idPelanggan, String tujuan, double berat, String resi, String namaKurir, String namaPaket, int estimasiHari) throws Exception {
         if(berat <= 0 || estimasiHari <= 0 || resi == null || resi.trim().isEmpty()){
             throw new Exception("[ERROR] Input berat atau estimasi hari tidak valid!");
         }
-        super(idPelanggan, tujuan, berat, resi, namaKurir, namaEkspedisi);
+        super(idPelanggan, tujuan, berat, resi, namaKurir, namaPaket);
         this.estimasiHari = estimasiHari;
     }
 

@@ -4,13 +4,16 @@
  */
 package com.kampus.courierservice;
 
+import java.io.Serializable;
+
 /**
  *
  * @author NABIL MUHAMMAD S
  */
 
 // Composition
-public class GudangEkspedisi {
+public class GudangEkspedisi implements Serializable{
+    private static final long serialVersionUID = 1L;
     private String namaGudang;
     private int luasGudang;
     private int kapasitasGudang;

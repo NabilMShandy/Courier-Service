@@ -3,6 +3,7 @@
  */
 package com.kampus.courierservice;
 
+import java.io.Serializable;
 import java.util.Scanner;
 import java.util.InputMismatchException;
 
@@ -11,9 +12,9 @@ import java.util.InputMismatchException;
  * @author NABIL MUHAMMAD S
  */
 
-public class CourierService {
+public class CourierService implements Serializable{
 
-    //    Runtime polymorphism
+    // Runtime polymorphism
     public static void prosesPengirimanBarang(Paket barang) {
         barang.prosesPengiriman();
     }
@@ -23,6 +24,7 @@ public class CourierService {
 
         SistemEkspedisi ngawiHub = new SistemEkspedisi("Ngawi Hub");
         ngawiHub.deskripsiEkspedisi();
+        ngawiHub.muatFile();
 
         // Penerapan struktur dasar java
         boolean isRun = true;
@@ -185,7 +187,12 @@ public class CourierService {
                     }
 
                     case 6 -> {
-                        System.out.println("Keluar...");
+                        ngawiHub.bacaLogKirimFile();
+                    }
+                    
+                    case 7 -> {
+                        System.out.println("Keluar sekaligus menyimpan....");
+                        ngawiHub.simpanFile();
                         isRun = false;
                     }
 

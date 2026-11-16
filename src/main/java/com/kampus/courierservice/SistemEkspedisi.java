@@ -6,19 +6,18 @@ package com.kampus.courierservice;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.Scanner;
+import java.io.*;
 
 /**
  *
  * @author NABIL MUHAMMAD S
  */
-
 // Induk Sistem
 public class SistemEkspedisi {
 
     private String namaEkspedisi;
-
     private GudangEkspedisi gudangPaketHub;
-
     private ArrayList<Paket> daftarPaket;
     private HashMap<String, Pelanggan> daftarPelanggan;
 
@@ -29,6 +28,72 @@ public class SistemEkspedisi {
         this.gudangPaketHub = new GudangEkspedisi("NGAWI HUB", 2000, 30000);
         this.daftarPaket = new ArrayList<>();
         this.daftarPelanggan = new HashMap<>();
+    }
+
+    // SERIALIZATION MENGUBAH OBJEK MENJADI BINER KE DALAM FILE
+    public void simpanFile() {
+        try {
+            FileOutputStream fileOutput = new FileOutputStream("data_ekspedisi.dat");
+            ObjectOutputStream objectOutput = new ObjectOutputStream(fileOutput);
+
+            // Mengubah seluruh struktur ArrayList & HashMap ke biner
+            objectOutput.writeObject(this.daftarPaket);
+            objectOutput.writeObject(this.daftarPelanggan);
+
+            objectOutput.close();
+            System.out.println("[SAVE SUCCESS] Seluruh data berhasil disimpan ke dalam memori");
+        } 
+        catch (Exception e) {
+            System.out.println("[ERROR] Gagal menyimpan data: " + e.getMessage());
+        }
+    }
+
+    public void muatFile() {
+        try {
+            File checkFile = new File("data_ekspedisi.dat");
+            if (!checkFile.exists()) {
+                return;
+            }
+
+            FileInputStream fileInput = new FileInputStream(checkFile);
+            ObjectInputStream outputInput = new ObjectInputStream(fileInput);
+                   
+            // DESERIALIZE MENGUBAH BYTE KEMBALI MENJADI ARRAYLIST DAN HASHMAP            
+            this.daftarPaket = (ArrayList<Paket>) outputInput.readObject();
+            this.daftarPelanggan = (HashMap<String, Pelanggan>) outputInput.readObject();
+                        
+            // MENGEMBALIKAN NILAI STATIC KARENA VARIABEL STATIC TIDAK BISA DI-SERIALIZE
+            Paket.paketTerdaftar = this.daftarPaket.size();
+            
+            outputInput.close();
+            System.out.println("[FILE DATA LOAD] Data pada sistem berhasil dimuat dari memori.");
+        } 
+        catch (Exception e) {
+            System.out.println("[ERROR] Gagal memuat data: " + e.getMessage());
+        }
+    }
+
+    public void bacaLogKirimFile() {
+        System.out.println("\n---------- RIWAYAT LOG KIRIM ----------");
+        try {
+            File fileLog = new File("log_kirim.txt");
+            
+            if(!fileLog.exists()){
+                System.out.println("Belum ada riwayat log kirim.");
+                return;
+            }
+            
+            Scanner read = new Scanner(fileLog);
+            
+            while(read.hasNextLine()){
+                System.out.println(read.nextLine());
+            }
+            
+            read.close();
+        } 
+        catch (Exception e) {
+            System.out.println("[ERROR] Gagal membuka file log");
+        }
     }
 
     public void deskripsiEkspedisi() {
@@ -93,12 +158,12 @@ public class SistemEkspedisi {
     public Pelanggan getPelanggan(String id) {
         return daftarPelanggan.get(id);
     }
-    
-    public Paket getPaket(int i){
+
+    public Paket getPaket(int i) {
         return daftarPaket.get(i);
     }
-    
-    public int getJumlahPaket(){
+
+    public int getJumlahPaket() {
         return daftarPaket.size();
     }
 }

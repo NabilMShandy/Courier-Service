@@ -11,7 +11,7 @@ package com.kampus.courierservice;
 public class Text {
 
     public static void Header() {
-        System.out.println(" = = = = = = = = = = = = = = = = = = =");
+        System.out.println("\n = = = = = = = = = = = = = = = = = = =");
         System.out.println(" = = = = = = = = = = = = = = = = = = =");
         System.out.println(" ========== COURIER SERVICE ==========");
         System.out.println(" = = = = = = = = = = = = = = = = = = =");
@@ -24,9 +24,10 @@ public class Text {
         System.out.println("2. Tampilkan semua paket");
         System.out.println("3. Cari Paket");
         System.out.println("4. Manajemen Pelanggan");
-        System.out.println("5. Pengantaran (Association)");
-        System.out.println("6. Keluar");
-        System.out.print("Pilih 1-6: ");
+        System.out.println("5. Pengantaran");
+        System.out.println("6. Baca File Log Kirim (I/O Teks)");
+        System.out.println("7. Simpan & Keluar");
+        System.out.print("Pilih 1-7: ");
     }
 
     public static void pilihPaket() {
