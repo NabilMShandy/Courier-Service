@@ -14,7 +14,7 @@ public class PaketReguler extends Paket implements DapatDibatalkan, DapatDilacak
     private int estimasiHari;
     protected final static double tarifReguler = 5000;
 
-    public PaketReguler(String idPelanggan, String tujuan, double berat, String resi, String namaKurir, String namaPaket, int estimasiHari) throws Exception {
+    public PaketReguler(String idPelanggan, String tujuan, int berat, String resi, String namaKurir, String namaPaket, int estimasiHari) throws Exception {
         if(berat <= 0 || estimasiHari <= 0 || resi == null || resi.trim().isEmpty()){
             throw new Exception("[ERROR] Input berat atau estimasi hari tidak valid!");
         }
@@ -30,10 +30,10 @@ public class PaketReguler extends Paket implements DapatDibatalkan, DapatDilacak
     public double hitungBiaya() {
 //        Jika berat >= 15 Kg, mendapat diskon 80%
         if (getBerat() >= 15) {
-            return (getBerat() * this.tarifReguler) * 0.8;
+            return (getBerat() * tarifReguler) * 0.8;
         } //        dibawah 15 Kg, 5000 perkilo
         else {
-            return getBerat() * this.tarifReguler;
+            return getBerat() * tarifReguler;
         }
     }
 
@@ -72,5 +72,11 @@ public class PaketReguler extends Paket implements DapatDibatalkan, DapatDilacak
         System.out.println("Status     : Paket sedang diantar menggunakan kendaraan reguler.");
         System.out.println("Informasi  : Paket Reguler dapat dilacak secara real-time melalui aplikasi.");
         System.out.println("=====================================");
+    }
+
+    @Override
+    public String getInfoTeks(){
+        return String.format("[Id Pelanggan] %s | [Tujuan] %s | [Berat] %d | [Resi] %s | [Nama Kurir] %s | [Estimasi Hari] %d",
+            getIdPelanggan(), getTujuan(), getBerat(), getResi(), getNamaKurir(), getEstimasiHari());
     }
 }

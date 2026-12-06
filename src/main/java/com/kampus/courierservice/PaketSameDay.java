@@ -15,12 +15,12 @@ public class PaketSameDay extends Paket implements DapatDilacak, DapatDibatalkan
     private boolean satuKota;
     protected final static double tarifSameDay = 12000;
 
-    public PaketSameDay(String namaPenerima, String tujuan, double berat, String resi, String namaKurir, String namaPaket, int jarakEkspedisi, boolean satuKota) throws Exception {
+    public PaketSameDay(String idPelanggan, String tujuan, int berat, String resi, String namaKurir, String namaPaket, int jarakEkspedisi, boolean satuKota) throws Exception {
         if(berat <= 0 || resi == null || resi.trim().isEmpty() || jarakEkspedisi <= 0 || satuKota == false){
             throw new Exception("[ERROR] ---> Terdapat kesalahan input ");
         }
             
-        super(namaPenerima, tujuan, berat, resi, namaKurir, namaPaket);
+        super(idPelanggan, tujuan, berat, resi, namaKurir, namaPaket);
         this.jarakEkspedisi = jarakEkspedisi;
         this.satuKota = satuKota;
     }
@@ -83,5 +83,11 @@ public class PaketSameDay extends Paket implements DapatDilacak, DapatDibatalkan
     @Override
     public void dapatDibatalkan() {
         System.out.println("Paket same day tidak dapat dibatalkan!");
+    }
+
+    @Override
+    public String getInfoTeks(){
+        return String.format("[Id Pelanggan] %s | [Tujuan] %s | [Berat] %d | [Resi] %s | [Nama Kurir] %s | [Satu Kote] %b",
+            getIdPelanggan(), getTujuan(), getBerat(), getResi(), getNamaKurir(), isSatuKota());
     }
 }

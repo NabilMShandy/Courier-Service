@@ -9,21 +9,23 @@ import java.io.Serializable;
  *
  * @author NABIL MUHAMMAD S
  */
+
 // Superclass
 public abstract class Paket implements Serializable {
     private static final long serialVersionUID = 1L;
+
     // Encapsulation
     private String idPelanggan;
     private String tujuan;
-    private double berat;
+    private int berat;
     private String resi;
     private String namaKurir;
     private String namaPaket;
 
     public static int paketTerdaftar = 0;
 
-//    Constructor
-    public Paket(String idPelanggan, String tujuan, double berat, String resi, String namaKurir, String namaPaket) throws Exception {
+    //    Constructor
+    public Paket(String idPelanggan, String tujuan, int berat, String resi, String namaKurir, String namaPaket) throws Exception {
 
         if (berat <= 0 || resi == null || resi.trim().isEmpty()) {
             throw new Exception("[ERROR] Terdapat kesalahan input pada berat atau resi");
@@ -38,7 +40,7 @@ public abstract class Paket implements Serializable {
         paketTerdaftar++;
     }
 
-//    Setter
+    //    Setter
     public void setIdPenerima(String idPelanggan) {
         this.idPelanggan = idPelanggan;
     }
@@ -47,7 +49,7 @@ public abstract class Paket implements Serializable {
         this.tujuan = tujuan;
     }
 
-    public void setBerat(double berat) throws Exception {
+    public void setBerat(int berat) throws Exception {
         if (berat <= 0) {
             throw new Exception("Berat yang dimasukkan salah!");
         } else {
@@ -55,7 +57,7 @@ public abstract class Paket implements Serializable {
         }
     }
 
-//    Setter
+    //    Setter
     public void setResi(String resi) {
         if (resi == null || resi.trim().isEmpty()) {
             throw new IllegalArgumentException("Kesalahan input resi!");
@@ -71,7 +73,7 @@ public abstract class Paket implements Serializable {
         this.namaPaket = namaPaket;
     }
 
-//    Getter
+    //    Getter
     public String getIdPelanggan() {
         return this.idPelanggan;
     }
@@ -80,7 +82,7 @@ public abstract class Paket implements Serializable {
         return this.tujuan;
     }
 
-    public double getBerat() {
+    public int getBerat() {
         return this.berat;
     }
 
@@ -104,4 +106,25 @@ public abstract class Paket implements Serializable {
     public abstract void prosesPengiriman();
 
     public abstract void deskripsiLayanan();
+
+    public String getInfoTeks(){
+        return String.format("[Pelanggan] : %s | [Tujuan] : %s | [Berat] : %d | [Resi] : %s | [Nama Kurir] : %s | [Nama Paket] : %s",
+            this.idPelanggan, this.tujuan, this.berat, this.resi, this.namaKurir, this.namaPaket);
+    }
+
+    public static long getSerialversionuid() {
+        return serialVersionUID;
+    }
+
+    public String getResi() {
+        return resi;
+    }
+
+    public String getNamaPaket() {
+        return namaPaket;
+    }
+
+    public static int getPaketTerdaftar() {
+        return paketTerdaftar;
+    }
 }

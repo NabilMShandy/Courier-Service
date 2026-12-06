@@ -42,8 +42,7 @@ public class SistemEkspedisi {
 
             objectOutput.close();
             System.out.println("[SAVE SUCCESS] Seluruh data berhasil disimpan ke dalam memori");
-        } 
-        catch (Exception e) {
+        } catch (Exception e) {
             System.out.println("[ERROR] Gagal menyimpan data: " + e.getMessage());
         }
     }
@@ -57,18 +56,17 @@ public class SistemEkspedisi {
 
             FileInputStream fileInput = new FileInputStream(checkFile);
             ObjectInputStream outputInput = new ObjectInputStream(fileInput);
-                   
-            // DESERIALIZE MENGUBAH BYTE KEMBALI MENJADI ARRAYLIST DAN HASHMAP            
+
+            // DESERIALIZE MENGUBAH BYTE KEMBALI MENJADI ARRAYLIST DAN HASHMAP
             this.daftarPaket = (ArrayList<Paket>) outputInput.readObject();
             this.daftarPelanggan = (HashMap<String, Pelanggan>) outputInput.readObject();
-                        
+
             // MENGEMBALIKAN NILAI STATIC KARENA VARIABEL STATIC TIDAK BISA DI-SERIALIZE
             Paket.paketTerdaftar = this.daftarPaket.size();
-            
+
             outputInput.close();
             System.out.println("[FILE DATA LOAD] Data pada sistem berhasil dimuat dari memori.");
-        } 
-        catch (Exception e) {
+        } catch (Exception e) {
             System.out.println("[ERROR] Gagal memuat data: " + e.getMessage());
         }
     }
@@ -77,21 +75,20 @@ public class SistemEkspedisi {
         System.out.println("\n---------- RIWAYAT LOG KIRIM ----------");
         try {
             File fileLog = new File("log_kirim.txt");
-            
-            if(!fileLog.exists()){
+
+            if (!fileLog.exists()) {
                 System.out.println("Belum ada riwayat log kirim.");
                 return;
             }
-            
+
             Scanner read = new Scanner(fileLog);
-            
-            while(read.hasNextLine()){
+
+            while (read.hasNextLine()) {
                 System.out.println(read.nextLine());
             }
-            
+
             read.close();
-        } 
-        catch (Exception e) {
+        } catch (Exception e) {
             System.out.println("[ERROR] Gagal membuka file log");
         }
     }
@@ -165,5 +162,47 @@ public class SistemEkspedisi {
 
     public int getJumlahPaket() {
         return daftarPaket.size();
+    }
+
+    public String getNamaEkspedisi() {
+        return this.namaEkspedisi;
+    }
+
+    public int getJumlahPelanggan() {
+        return this.daftarPelanggan.size();
+    }
+
+    // Mengembalikan seluruh daftar paket sebagai string di GUI
+    public String getSemuaDaftarPaket() {
+        if (daftarPaket.isEmpty()) {
+            return "Belum ada paket yang tercatat di sistem.";
+        }
+
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < daftarPaket.size(); i++) {
+            sb.append(i + 1).append(". ").append(daftarPaket.get(i).getInfoTeks()).append("\n");
+        }
+        return sb.toString();
+    }
+
+    // Pencarian real-time (live search) untuk key event di GUI
+    public String cariKoleksiLiveTeks(String kataKunci) {
+        if (kataKunci == null || kataKunci.trim().isEmpty()) {
+            return getSemuaDaftarPaket();
+        }
+
+        StringBuilder sb = new StringBuilder();
+        int nomor = 1;
+
+        for (Paket k : daftarPaket) {
+            if (k.getIdPelanggan().toLowerCase().contains(kataKunci.trim().toLowerCase())) {
+                sb.append(nomor++).append(". ").append(k.getInfoTeks()).append("\n");
+            }
+        }
+
+        if (sb.length() == 0) {
+            return "Tidak ada koleksi yang cocok dengan kata kunci: \"" + kataKunci + "\"";
+        }
+        return sb.toString();
     }
 }

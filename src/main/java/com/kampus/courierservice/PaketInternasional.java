@@ -4,6 +4,8 @@
  */
 package com.kampus.courierservice;
 
+import java.net.IDN;
+
 /**
  *
  * @author NABIL MUHAMMAD S
@@ -12,13 +14,13 @@ public class PaketInternasional extends Paket implements DapatDibatalkan {
 
     private double biayaCukai;
 
-    public PaketInternasional(String namaPenerima, String tujuan, double berat, String resi, String namaKurir, String namaPaket, double biayaCukai) throws Exception{
+    public PaketInternasional(String idPelanggan, String tujuan, int berat, String resi, String namaKurir, String namaPaket, double biayaCukai) throws Exception{
         
         if(berat <= 0 || biayaCukai <= 0 || resi == null || resi.trim().isEmpty()){
             throw new Exception("[ERROR] Input berat atau biaya cukai tidak valid!");
         }
         
-        super(namaPenerima, tujuan, berat, resi, namaKurir, namaPaket);
+        super(idPelanggan, tujuan, berat, resi, namaKurir, namaPaket);
         setBiayaCukai(biayaCukai);
     }
 
@@ -62,5 +64,11 @@ public class PaketInternasional extends Paket implements DapatDibatalkan {
     public void prosesPengiriman() {
         System.out.println("Paket internasional akan dikirim melalui jalur laut dan udara.\n");
         System.out.println("=======================================================================================================================================================================================================================================\n");
+    }
+
+    @Override
+    public String getInfoTeks(){
+        return String.format("[Id Pelanggan] %s | [Tujuan] %s | [Berat] %d | [Resi] %s | [Nama Kurir] %s | [Biaya Cukai] %d",
+            getIdPelanggan(), getTujuan(), getBerat(), getResi(), getNamaKurir(), getBiayaCukai());
     }
 }

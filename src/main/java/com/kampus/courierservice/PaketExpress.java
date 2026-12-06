@@ -8,18 +8,20 @@ package com.kampus.courierservice;
  *
  * @author NABIL MUHAMMAD S
  */
+
 // Inhertance dari Paket
 public class PaketExpress extends Paket implements DapatDilacak {
 
     private int estimasiJam;
     protected final static double tarifExpress = 8000;
 
-    public PaketExpress(String namaPenerima, String tujuan, double berat, String resi, String namaKurir, String namaPaket, int estimasiJam) throws Exception{
+    public PaketExpress(String idPelanggan, String tujuan, int berat, String resi, String namaKurir, String namaPaket, int estimasiJam) throws Exception{
+        
         if(berat <= 0 || estimasiJam <= 0 || resi == null || resi.trim().isEmpty()){
             throw new Exception(" [ERROR] Terdapat kesalahan input pada berat atau estimasi jam!");
         }
         
-        super(namaPenerima, tujuan, berat, resi, namaKurir, namaPaket);
+        super(idPelanggan, tujuan, berat, resi, namaKurir, namaPaket);
         this.estimasiJam = estimasiJam;
     }
 
@@ -29,12 +31,15 @@ public class PaketExpress extends Paket implements DapatDilacak {
 
     @Override
     public double hitungBiaya() {
+        
         //  Jika berat > 15 Kg, berat sekarang dikurangi 15 lalu dikali tarif express
         if (getBerat() > 15) {
-            return (getBerat() * this.tarifExpress) + ((getBerat() - 15) * this.tarifExpress);
-        } // dibawah atau sama dengan 15, berat dikali tarif express
+            return (getBerat() * tarifExpress) + ((getBerat() - 15) * tarifExpress);
+        } 
+        
+        // dibawah atau sama dengan 15, berat dikali tarif express
         else {
-            return getBerat() * this.tarifExpress;
+            return getBerat() * tarifExpress;
         }
     }
 
@@ -67,5 +72,11 @@ public class PaketExpress extends Paket implements DapatDilacak {
     @Override
     public void deskripsiLayanan() {
         System.out.println("Layanan Express dengan estimasi kedatangan lebih cepat.");
+    }
+
+    @Override
+    public String getInfoTeks(){
+        return String.format("Pelanggan -> %s | Tujuan -> %s | [Berat] %d | [Resi] %s | [Nama Kurir] %s | [Nama Paket] %s",
+            getIdPelanggan(), getTujuan(), getBerat(), getResi(), getNamaKurir(), getNamaPaket());
     }
 }
