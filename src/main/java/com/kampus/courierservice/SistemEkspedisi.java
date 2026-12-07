@@ -205,4 +205,102 @@ public class SistemEkspedisi {
         }
         return sb.toString();
     }
+
+    public void setNamaEkspedisi(String namaEkspedisi) {
+        this.namaEkspedisi = namaEkspedisi;
+    }
+
+    public boolean isPelangganTerdaftar(String idPelanggan) {
+        return daftarPelanggan.containsKey(idPelanggan);
+    }
+
+    public boolean isResiTerdaftar(String kodeResi) {
+        for (Paket p : daftarPaket) {
+            if (p.getKodeResi().equalsIgnoreCase(kodeResi.trim())) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public ArrayList<Paket> getDaftarPaket() {
+        return this.daftarPaket;
+    }
+
+    public ArrayList<Pelanggan> getDaftarPelanggan() {
+        return new ArrayList<>(this.daftarPelanggan.values());
+    }
+
+    public void hapusPaket(int index) {
+        if (index < 0 || index >= daftarPaket.size()) {
+            throw new IndexOutOfBoundsException("Indeks paket tidak valid.");
+        }
+        daftarPaket.remove(index);
+        Paket.paketTerdaftar = daftarPaket.size();
+    }
+
+    // Mengembalikan objek Paket atau Melempar Custom Exception
+    // PaketTidakDitemukanException
+
+    public Paket cariPaketObjek(String resi) throws PaketTidakDitemukanException {
+        for (Paket p : daftarPaket) {
+            if (p.getKodeResi().equalsIgnoreCase(resi.trim())) {
+                return p;
+            }
+        }
+        throw new PaketTidakDitemukanException(
+                "Paket dengan kode resi \"" + resi + "\"" + "tidak terdaftar di sistem.");
+    }
+
+    // Mencatat transaksi pengiriman ke log_kirim.txt dan mengembalikan struk untuk
+    // Alert GUI
+    public String prosesKirimGUI(Pelanggan pelanggan, Paket paket, java.time.LocalDate tanggalKirim) {
+        StringBuilder struk = new StringBuilder();
+
+        struk.append("Pelanggan      : ").append(pelanggan.getNamaPelanggan())
+                .append(" (").append(pelanggan.getIdPelanggan()).append(")\n");
+        struk.append("Kode Resi      : ").append(paket.getKodeResi()).append("\n");
+        struk.append("Nama Paket     : ").append(paket.getNamaPaket()).append("\n");
+        struk.append("Tujuan         : ").append(paket.getTujuan()).append("\n");
+        struk.append("Kurir          : ").append(paket.getNamaKurir()).append("\n");
+        struk.append("Tanggal Kirim  : ").append(tanggalKirim).append("\n");
+        struk.append("Total Biaya    : Rp").append(String.format("%.0f", paket.hitungBiaya())).append("\n");
+
+        if (paket instanceof DapatDilacak) {
+            ((DapatDilacak) paket).lacakPaket(paket.getKodeResi());
+            struk.append("Fitur Lacak    : Mendukung pelacakan real-time.\n");
+        } else {
+            struk.append("Fitur Lacak    : Pelacakan standar bea cukai.\n");
+        }
+
+        try (FileWriter pipaTulis = new FileWriter("log_kirim.txt", true)) {
+            String log = "[" + tanggalKirim + "] Pelanggan: " + pelanggan.getNamaPelanggan()
+                    + " (" + pelanggan.getIdPelanggan() + ") | Resi: " + paket.getKodeResi()
+                    + " | Paket: " + paket.getNamaPaket() + " -> " + paket.getTujuan()
+                    + " | Biaya: Rp" + String.format("%.0f", paket.hitungBiaya()) + "\n";
+            pipaTulis.write(log);
+        } catch (IOException e) {
+            struk.append("\n[Peringatan Log] Gagal menulis log_kirim.txt: ").append(e.getMessage());
+        }
+
+        return struk.toString();
+    }
+
+    // Membaca isi log_kirim.txt ke dalam String untuk TextArea GUI
+    public String bacaLogKirimTeks() {
+        File filelog = new File("log_kirim.txt");
+        if (!filelog.exists()) {
+            return "Belum ada catatan pengiriman pada log_kirim.txt";
+        }
+
+        StringBuilder sb = new StringBuilder();
+        try (Scanner mesinBaca = new Scanner(filelog)) {
+            while (mesinBaca.hasNextLine()) {
+                sb.append(mesinBaca.nextLine()).append("\n");
+            }
+        } catch (FileNotFoundException e) {
+            return "Gagal membuka file log: " + e.getMessage();
+        }
+        return sb.toString();
+    }
 }

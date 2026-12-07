@@ -87,7 +87,7 @@ public class PaketSameDay extends Paket implements DapatDilacak, DapatDibatalkan
 
     @Override
     public String getInfoTeks(){
-        return String.format("[Id Pelanggan] %s | [Tujuan] %s | [Berat] %d | [Resi] %s | [Nama Kurir] %s | [Satu Kote] %b",
+        return String.format("[Id Pelanggan] %s | [Tujuan] %s | [Berat] %d | [Resi] %s | [Nama Kurir] %s | [Satu Kota] %b",
             getIdPelanggan(), getTujuan(), getBerat(), getResi(), getNamaKurir(), isSatuKota());
     }
 }

@@ -4,8 +4,6 @@
  */
 package com.kampus.courierservice;
 
-import java.net.IDN;
-
 /**
  *
  * @author NABIL MUHAMMAD S
@@ -68,7 +66,7 @@ public class PaketInternasional extends Paket implements DapatDibatalkan {
 
     @Override
     public String getInfoTeks(){
-        return String.format("[Id Pelanggan] %s | [Tujuan] %s | [Berat] %d | [Resi] %s | [Nama Kurir] %s | [Biaya Cukai] %d",
+        return String.format("[Id Pelanggan] %s | [Tujuan] %s | [Berat] %d | [Resi] %s | [Nama Kurir] %s | [Biaya Cukai] %.0f",
             getIdPelanggan(), getTujuan(), getBerat(), getResi(), getNamaKurir(), getBiayaCukai());
     }
 }

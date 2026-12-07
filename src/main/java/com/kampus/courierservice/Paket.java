@@ -4,6 +4,7 @@
  */
 package com.kampus.courierservice;
 import java.io.Serializable;
+import java.time.LocalDate;
 
 /**
  *
@@ -23,6 +24,13 @@ public abstract class Paket implements Serializable {
     private String namaPaket;
 
     public static int paketTerdaftar = 0;
+
+    // Atribut dengan nilai default agar aman saat deserialisasi
+    protected String kategoriPaket = "Umum";
+    protected LocalDate tanggalKirim = LocalDate.now();
+    protected String catatanPaket = "-";
+    protected boolean asuransiPrioritas = false;
+    protected String statusPengiriman = "Diproses di Gudang";
 
     //    Constructor
     public Paket(String idPelanggan, String tujuan, int berat, String resi, String namaKurir, String namaPaket) throws Exception {
@@ -126,5 +134,67 @@ public abstract class Paket implements Serializable {
 
     public static int getPaketTerdaftar() {
         return paketTerdaftar;
+    }
+
+    public String getKategoriPaket(){
+        return (kategoriPaket == null) ? "Umum" : kategoriPaket;
+    }
+
+    public void setKategoriPaket(String kategoriPaket){
+        this.kategoriPaket = kategoriPaket;
+    }
+
+    public LocalDate getTanggalKirim(){
+        return tanggalKirim;
+    }
+
+    public void setTanggalKirim(LocalDate tanggalKirim){
+        this.tanggalKirim = tanggalKirim;
+    }
+
+    public String getCatatanPaket(){
+        return (catatanPaket == null || catatanPaket.isBlank()) ? "-" : catatanPaket;
+    }
+
+    public void setCatatanPaket(String catatanPaket){
+        this.catatanPaket = catatanPaket;
+    }
+
+    public boolean isAsuransiPrioritas(){
+        return asuransiPrioritas;
+    }
+
+    public void setAsuransiPrioritas(boolean asuransiPrioritas){
+        this.asuransiPrioritas = asuransiPrioritas;
+    }
+
+    public String getStatusPengiriman(){
+        return (statusPengiriman == null) ? "Diproses di Gudang" : statusPengiriman;
+    }
+    public void setStatusPengiriman(String statusPengiriman){
+        this.statusPengiriman = statusPengiriman;
+    }
+
+    // Method untuk menampilkan detail lengkap paket pada Alert saat ListView di double click
+    public String getDetailLengkap(){
+        String tgl = (tanggalKirim != null) ? tanggalKirim.toString() : "-";
+        String prioritas = asuransiPrioritas ? "Ya (Satu Kota / Prioritas)" : "Tidak (Standar)";
+
+        return String.format(
+            "Id Pelanggan       : %s \n"
+            + "Nama Paket       : %s \n"
+            + "Tujuan           : %s \n"
+            + "Berat            : %d Kg\n"
+            + "Kode Resi        : %s \n"
+            + "Nama Kurir       : %s \n"
+            + "Kategori Barang  : %s \n"
+            + "Tanggal Kirim    : %s \n"
+            + "Opsi Prioritas   : %s \n"
+            + "Biaya Pengiriman : Rp%.0f\n"
+            + "Catatan          : %s" ,
+            getIdPelanggan(), getNamaPaket(), getTujuan(), getBerat(), getKodeResi(),
+            getNamaKurir(),  getKategoriPaket(), tgl, prioritas, 
+            hitungBiaya(), getCatatanPaket()
+        );
     }
 }
